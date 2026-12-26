@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR &amp; ESSENCE | The Fragrance Gallery</title>
+  <meta name="description" content="Explore 13 iconic luxury fragrances displayed inside an architectural 5-arch marble gallery with real studio photography, interactive 3D inspection, and direct WhatsApp ordering in Morocco." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <meta name="theme-color" content="#09080c" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309080c'/%3E%3Cpath d='M18 48V30a14 14 0 0 1 28 0v18' fill='none' stroke='%23f2b9c9' stroke-width='3'/%3E%3Ccircle cx='32' cy='21' r='2.5' fill='%23ffd98a'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="NOIR &amp; ESSENCE | The Fragrance Gallery" />
+  <meta property="og:description" content="Explore 13 iconic luxury fragrances inside an architectural 5-arch marble gallery with real studio photography and WhatsApp ordering in Morocco." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/gallery_backdrop.webp" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <div id="gallery-atmosphere"></div>
+  <canvas id="dust-canvas"></canvas>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <button class="brand-btn" onclick="switchView('gallery')">
+        <span class="brand-mark"><i class="fa-solid fa-landmark"></i></span>
+        <span>
+          <span class="brand-name">NOIR &amp; ESSENCE</span>
+          <span class="brand-sub">The Fragrance Gallery</span>
+        </span>
+      </button>
+
+      <nav class="desktop-nav">
+        <button data-tab="gallery" onclick="switchView('gallery')" class="nav-tab active">Gallery</button>
+        <button data-tab="collection" onclick="switchView('collection')" class="nav-tab">Collection</button>
+        <button data-tab="notes" onclick="switchView('notes')" class="nav-tab">Notes &amp; Craft</button>
+        <button data-tab="about" onclick="switchView('about')" class="nav-tab">About</button>
+        <button data-tab="contact" onclick="switchView('contact')" class="nav-tab">Contact</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-pill search-desktop-btn" onclick="switchView('collection')">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Search</span>
+        </button>
+
+        <button id="open-bag-btn" class="icon-pill">
+          <i class="fa-solid fa-bag-shopping accent-fg"></i>
+          <span>Bag</span>
+          <span id="bag-badge">0</span>
+        </button>
+
+        <button id="mobile-toggle" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer">
+      <button onclick="switchView('gallery'); toggleMobile(false)">Gallery</button>
+      <button onclick="switchView('collection'); toggleMobile(false)">Collection (13)</button>
+      <button onclick="switchView('notes'); toggleMobile(false)">Notes &amp; Craft</button>
+      <button onclick="switchView('about'); toggleMobile(false)">About</button>
+      <button onclick="switchView('contact'); toggleMobile(false)">Contact</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== VIEW 1: ARCHITECTURAL GALLERY ==================== -->
+    <section id="view-gallery" class="view-panel">
+
+      <!-- Full-bleed 5-Arch Architectural Hero matching reference photo -->
+      <div class="hero-gallery-wrap">
+        <div class="arch-stage" id="arch-stage">
+          <div class="hero-floating-title">
+            <p class="hero-eyebrow">The Fragrance Gallery</p>
+            <h1 class="hero-main-heading">Which One Are You Picking?</h1>
+          </div>
+
+          <!-- 5 pixel-calibrated real perfume bottle slots rendered by JS -->
+          <div id="arch-slots-layer"></div>
+
+          <!-- Minimal window selector bar -->
+          <div class="hero-controls-bar">
+            <button id="niche-prev" class="win-btn" aria-label="Previous gallery window">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <span class="win-label" id="gallery-window-label">Window 1 / 3</span>
+            <div class="win-dots" id="win-dots"></div>
+            <button id="niche-next" class="win-btn" aria-label="Next gallery window">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile-only swipeable niche cards -->
+        <div class="mobile-arch-strip" id="mobile-arch-strip"></div>
+      </div>
+
+      <!-- Interactive 3D Inspection Stage + Spec Card -->
+      <div class="container" id="inspection-section">
+        <div class="stage-grid">
+
+          <!-- Left: 3D Tilt/Float Real Bottle Presentation Stage -->
+          <div class="stage-box glass">
+            <div class="stage-top-row">
+              <span class="stage-badge" id="stage-badge">01 • 3D Studio Inspection</span>
+              <button class="btn-ghost" style="padding:7px 14px; border-radius:999px;" onclick="openPhotoManager(currentPerfume().id)">
+                <i class="fa-solid fa-camera" style="margin-right:6px;"></i>Custom Photo / Upload
+              </button>
+            </div>
+
+            <div id="stage-perspective">
+              <div id="stage-card-3d" class="float-gentle">
+                <img id="stage-bottle-img" class="stage-bottle-img" src="" alt="" />
+              </div>
+            </div>
+
+            <div class="stage-footer-row">
+              <span><i class="fa-solid fa-hand-pointer accent-fg" style="margin-right:6px;"></i>Drag or swipe to tilt in 3D</span>
+              <span id="stage-photo-status" style="color:rgba(255,255,255,0.85);">Verified Studio Photo</span>
+            </div>
+          </div>
+
+          <!-- Right: Perfume Specification Card -->
+          <div class="spec-card glass" id="spec-card">
+            <div>
+              <div class="spec-meta">
+                <span id="spec-brand" class="accent-fg" style="font-weight:700;">Dior</span>
+                <span id="spec-size" style="color:rgba(255,255,255,0.5);">60 ML • ORIGINAL</span>
+              </div>
+              <h2 id="spec-name" class="spec-name">Sauvage Elixir</h2>
+              <p id="spec-price" class="spec-price">1,650 DH</p>
+            </div>
+
+            <p id="spec-desc" class="spec-desc"></p>
+
+            <div class="notes-trio">
+              <div class="note-box">
+                <p class="note-box-label">Top</p>
+                <p id="spec-top" class="note-box-val"></p>
+              </div>
+              <div class="note-box">
+                <p class="note-box-label">Heart</p>
+                <p id="spec-heart" class="note-box-val"></p>
+              </div>
+              <div class="note-box">
+                <p class="note-box-label">Base</p>
+                <p id="spec-base" class="note-box-val"></p>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <div class="meter-label"><span>Longevity</span><span id="spec-longevity-val">96%</span></div>
+                <div class="meter-track"><div id="spec-longevity-bar" class="meter-fill" style="width:96%"></div></div>
+              </div>
+              <div>
+                <div class="meter-label"><span>Sillage</span><span id="spec-sillage-val">95%</span></div>
+                <div class="meter-track"><div id="spec-sillage-bar" class="meter-fill" style="width:95%"></div></div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; padding-top:6px;">
+              <button id="stage-add-btn" class="btn-accent" style="flex:1; padding:14px 18px; border-radius:16px;">
+                <i class="fa-solid fa-bag-shopping" style="margin-right:8px;"></i>Add to Bag
+              </button>
+              <button class="btn-ghost" style="padding:14px 18px; border-radius:16px;" onclick="switchView('collection')">
+                All 13
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Selector Strip for all 13 -->
+        <div class="quick-strip-wrap">
+          <p class="quick-strip-label">All 13 Curated Fragrances</p>
+          <div class="quick-pills" id="gallery-pills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: COLLECTION ==================== -->
+    <section id="view-collection" class="view-panel hidden" style="padding-top:88px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Complete Vault</p>
+            <h2 class="section-title">All 13 Fragrances</h2>
+          </div>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="collection-search" type="text" placeholder="Search name, brand, or note..." class="search-input" />
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <button data-filter="all" class="filter-btn active">All (13)</button>
+          <button data-filter="designer" class="filter-btn">Designer</button>
+          <button data-filter="afnan" class="filter-btn">Afnan 9PM</button>
+          <button data-filter="sweet" class="filter-btn">Sweet &amp; Amber</button>
+          <button data-filter="fresh" class="filter-btn">Fresh &amp; Woody</button>
+        </div>
+
+        <div id="collection-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: NOTES & CRAFT ==================== -->
+    <section id="view-notes" class="view-panel hidden" style="padding-top:88px;">
+      <div class="container">
+        <div style="margin-bottom:28px;">
+          <p class="section-eyebrow">Olfactory Architecture</p>
+          <h2 class="section-title">Notes &amp; Craft</h2>
+        </div>
+        <div id="notes-grid" class="notes-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ABOUT ==================== -->
+    <section id="view-about" class="view-panel hidden" style="padding-top:96px;">
+      <div class="container">
+        <div class="about-card glass">
+          <p class="section-eyebrow">Our House</p>
+          <h2 class="section-title">Architectural Perfumery</h2>
+          <p style="color:rgba(246,244,239,0.78); font-size:15.5px; line-height:1.7; margin-top:16px;">
+            NOIR &amp; ESSENCE presents a curated vault of 13 iconic fragrances inside an atmospheric five-arch gallery inspired by warm spotlight niches, cherry blossom framing, silk drapery, and dark reflective marble. Every bottle features authentic studio photography and transforms the room's lighting as you explore.
+          </p>
+          <div class="stats-row">
+            <div>
+              <p class="font-serif" style="font-size:38px; color:#fff; font-weight:600;">13</p>
+              <p style="font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.5);">Authentic Editions</p>
+            </div>
+            <div>
+              <p class="font-serif" style="font-size:38px; color:#fff; font-weight:600;">24–48h</p>
+              <p style="font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.5);">Morocco Delivery</p>
+            </div>
+            <div>
+              <p class="font-serif" style="font-size:38px; color:#fff; font-weight:600;">COD</p>
+              <p style="font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.5);">Cash On Delivery</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: CONTACT ==================== -->
+    <section id="view-contact" class="view-panel hidden" style="padding-top:96px;">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="glass" style="border-radius:26px; padding:30px; display:flex; flex-direction:column; gap:14px;">
+            <p class="section-eyebrow">Concierge</p>
+            <h2 class="font-serif" style="font-size:40px; color:#fff; font-weight:600; line-height:1.05;">Contact Us</h2>
+            <p style="font-size:13.5px; color:rgba(255,255,255,0.62);">Questions about authenticity, availability, or personal recommendations across Morocco?</p>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px; color:rgba(255,255,255,0.9); margin-top:8px;">
+              <p><i class="fa-brands fa-whatsapp accent-fg" style="width:20px;"></i> +212 6 00 00 00 00</p>
+              <p><i class="fa-brands fa-instagram accent-fg" style="width:20px;"></i> @noirandessence.ma</p>
+              <p><i class="fa-solid fa-location-dot accent-fg" style="width:20px;"></i> Nationwide Morocco</p>
+            </div>
+          </div>
+          <form id="contact-form" class="glass" style="border-radius:26px; padding:30px; display:flex; flex-direction:column; gap:14px;">
+            <h3 class="font-serif" style="font-size:26px; color:#fff;">Direct WhatsApp Inquiry</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <input type="text" required placeholder="Your Name" class="field-input" />
+              <input type="text" required placeholder="City / Phone" class="field-input" />
+            </div>
+            <textarea rows="4" required placeholder="Which fragrance are you looking for?" class="field-input" style="resize:vertical;"></textarea>
+            <button type="submit" class="btn-accent" style="padding:13px 22px; border-radius:14px; align-self:flex-start;">
+              <i class="fa-brands fa-whatsapp" style="margin-right:8px;"></i>Send on WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    NOIR &amp; ESSENCE — Architectural Fragrance Gallery • Morocco
+  </footer>
+
+  <!-- ==================== CUSTOM PHOTO MODAL ==================== -->
+  <div id="photo-modal">
+    <div class="modal-card glass">
+      <button id="close-photo-modal" class="close-round" style="position:absolute; top:16px; right:16px;">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <p class="section-eyebrow" style="font-size:9.5px;">Photo Override</p>
+      <h3 id="photo-modal-title" class="font-serif" style="font-size:28px; color:#fff; margin-top:4px;">Customize Photo</h3>
+      <p style="font-size:12px; color:rgba(255,255,255,0.6); margin:6px 0 18px;">Upload a local image file or paste a direct URL to replace the gallery bottle photo in your browser.</p>
+
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div>
+          <label style="display:block; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:6px;">Upload Image File</label>
+          <input id="photo-file-input" type="file" accept="image/*" style="width:100%; font-size:12px; color:#ddd;" />
+        </div>
+        <div>
+          <label style="display:block; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:6px;">Or Direct Image URL</label>
+          <input id="photo-url-input" type="url" placeholder="https://example.com/perfume.png" class="field-input" />
+        </div>
+        <div style="display:flex; gap:10px; margin-top:6px;">
+          <button id="save-photo-btn" class="btn-accent" style="flex:1; padding:12px; border-radius:12px;">Save Photo</button>
+          <button id="reset-photo-btn" class="btn-ghost" style="padding:12px 16px; border-radius:12px;">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BAG DRAWER ==================== -->
+  <div id="bag-backdrop" class="overlay-backdrop hidden"></div>
+  <aside id="bag-drawer">
+    <div style="padding:20px; border-bottom:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:space-between;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <i class="fa-solid fa-bag-shopping accent-fg"></i>
+        <h3 class="font-serif" style="font-size:24px; color:#fff;">Your Bag</h3>
+      </div>
+      <button id="close-bag-btn" class="close-round"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div id="bag-items" style="flex:1; overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:10px;"></div>
+
+    <div style="padding:20px; border-top:1px solid rgba(255,255,255,0.1); background:rgba(0,0,0,0.55); display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-size:10px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(255,255,255,0.55);">Subtotal</span>
+        <span id="bag-total" class="font-serif" style="font-size:26px; color:#fff; font-weight:600;">0 DH</span>
+      </div>
+      <input id="bag-name" type="text" placeholder="Full Name" class="field-input" />
+      <input id="bag-city" type="text" placeholder="City (Casablanca, Rabat, Marrakech, Safi...)" class="field-input" />
+      <button id="wa-order-btn" style="width:100%; padding:14px; border-radius:14px; border:none; background:#25D366; color:#05140b; font-weight:700; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+        <i class="fa-brands fa-whatsapp" style="font-size:17px;"></i>
+        <span>Order via WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="glass">
+    <i class="fa-solid fa-circle-check accent-fg"></i>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
