@@ -434,62 +434,88 @@ function setWindow(wIdx) {
   renderGalleryPills();
 }
 
-function renderArchSlots() {
+let renderedWindowKey = null;
+
+function renderArchSlots(forceRebuild = false) {
   const indices = GALLERY_WINDOWS[windowIdx];
   const layer = document.getElementById('arch-slots-layer');
-  layer.innerHTML = indices.map((pIdx, slotPos) => {
-    const p = perfumes[pIdx];
-    const geo = ARCH_SLOTS[slotPos];
-    const active = pIdx === activeIndex;
-    const src = escapeHtml(getBottleSrc(p, false));
-    const code = String(pIdx + 1).padStart(2, '0');
-    return `
-      <button
-        type="button"
-        class="arch-slot ${active ? 'is-active' : ''}"
-        aria-pressed="${active ? 'true' : 'false'}"
-        style="left:${geo.left}%; width:${geo.width}%; --slot-glow:${p.theme.glow}; --slot-accent:${p.theme.accent}; --bottle-h:${p.nicheH || '76%'};"
-        onclick="selectPerfume(${pIdx}, false, true)"
-        title="${escapeHtml(p.brand)} ${escapeHtml(p.name)} — ${escapeHtml(formatMoney(p.price))}"
-        aria-label="Select ${escapeHtml(p.brand)} ${escapeHtml(p.name)}"
-      >
-        <div class="arch-dim-veil"></div>
-        <div class="arch-light-wash"></div>
-        <div class="arch-active-beam"></div>
-        <div class="arch-floor-glow"></div>
-        <div class="arch-floor-reflection">
-          <img src="${src}" alt="" loading="eager" />
-        </div>
-        <div class="arch-contact-shadow"></div>
-        <div class="arch-bottle-holder">
-          <img src="${src}" alt="${escapeHtml(p.brand)} ${escapeHtml(p.name)}" class="arch-bottle-img" loading="eager" />
-        </div>
-        <div class="arch-plaque">
-          <p class="arch-plaque-num">${code} • ${escapeHtml(p.shortName)}</p>
-          <p class="arch-plaque-price">${escapeHtml(formatMoney(p.price))}</p>
-        </div>
-      </button>
-    `;
-  }).join('');
+  const winKey = `${windowIdx}|${lang}`;
 
-  // Mobile strip shows all 13 — ONLY the single active card glows
+  if (forceRebuild || renderedWindowKey !== winKey || layer.children.length !== indices.length) {
+    renderedWindowKey = winKey;
+    layer.innerHTML = indices.map((pIdx, slotPos) => {
+      const p = perfumes[pIdx];
+      const geo = ARCH_SLOTS[slotPos];
+      const active = pIdx === activeIndex;
+      const src = escapeHtml(getBottleSrc(p, false));
+      const code = String(pIdx + 1).padStart(2, '0');
+      return `
+        <button
+          type="button"
+          class="arch-slot ${active ? 'is-active' : ''}"
+          data-pidx="${pIdx}"
+          aria-pressed="${active ? 'true' : 'false'}"
+          style="left:${geo.left}%; width:${geo.width}%; --slot-glow:${p.theme.glow}; --slot-accent:${p.theme.accent}; --bottle-h:${p.nicheH || '76%'};"
+          onclick="selectPerfume(${pIdx}, false, true)"
+          title="${escapeHtml(p.brand)} ${escapeHtml(p.name)} — ${escapeHtml(formatMoney(p.price))}"
+          aria-label="Select ${escapeHtml(p.brand)} ${escapeHtml(p.name)}"
+        >
+          <div class="arch-dim-veil"></div>
+          <div class="arch-light-wash"></div>
+          <div class="arch-active-beam"></div>
+          <div class="arch-floor-glow"></div>
+          <div class="arch-floor-reflection">
+            <img src="${src}" alt="" loading="eager" />
+          </div>
+          <div class="arch-contact-shadow"></div>
+          <div class="arch-bottle-holder">
+            <img src="${src}" alt="${escapeHtml(p.brand)} ${escapeHtml(p.name)}" class="arch-bottle-img" loading="eager" />
+          </div>
+          <div class="arch-plaque">
+            <p class="arch-plaque-num">${code} • ${escapeHtml(p.shortName)}</p>
+            <p class="arch-plaque-price">${escapeHtml(formatMoney(p.price))}</p>
+          </div>
+        </button>
+      `;
+    }).join('');
+  } else {
+    // Only toggle classes so CSS blackout/spotlight transitions animate smoothly!
+    layer.querySelectorAll('.arch-slot').forEach(btn => {
+      const pIdx = Number(btn.getAttribute('data-pidx'));
+      const isAct = pIdx === activeIndex;
+      btn.classList.toggle('is-active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
+  }
+
+  // Mobile strip shows all 13 — toggle class smoothly when already rendered
   const mobileStrip = document.getElementById('mobile-arch-strip');
-  mobileStrip.innerHTML = perfumes.map((p, idx) => {
-    const active = idx === activeIndex;
-    return `
-      <button type="button" class="mobile-niche-card ${active ? 'is-active' : ''}"
-        aria-pressed="${active ? 'true' : 'false'}"
-        style="--m-glow:${p.theme.niche}; --m-accent:${p.theme.accent};"
-        onclick="selectPerfume(${idx})">
-        <img src="${escapeHtml(getBottleSrc(p, false))}" alt="${escapeHtml(p.brand)} ${escapeHtml(p.name)}" />
-        <div style="margin-top:10px; width:100%;">
-          <p style="font-size:9px; letter-spacing:0.18em; text-transform:uppercase; color:${p.theme.accent};">${escapeHtml(p.brand)}</p>
-          <p class="font-serif" style="font-size:15px; font-weight:600; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.name)}</p>
-          <p style="font-size:11px; color:rgba(255,255,255,0.78);">${escapeHtml(formatMoney(p.price))}</p>
-        </div>
-      </button>
-    `;
-  }).join('');
+  if (forceRebuild || mobileStrip.children.length !== perfumes.length) {
+    mobileStrip.innerHTML = perfumes.map((p, idx) => {
+      const active = idx === activeIndex;
+      return `
+        <button type="button" class="mobile-niche-card ${active ? 'is-active' : ''}"
+          data-pidx="${idx}"
+          aria-pressed="${active ? 'true' : 'false'}"
+          style="--m-glow:${p.theme.niche}; --m-accent:${p.theme.accent};"
+          onclick="selectPerfume(${idx})">
+          <img src="${escapeHtml(getBottleSrc(p, false))}" alt="${escapeHtml(p.brand)} ${escapeHtml(p.name)}" />
+          <div style="margin-top:10px; width:100%;">
+            <p style="font-size:9px; letter-spacing:0.18em; text-transform:uppercase; color:${p.theme.accent};">${escapeHtml(p.brand)}</p>
+            <p class="font-serif" style="font-size:15px; font-weight:600; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.name)}</p>
+            <p style="font-size:11px; color:rgba(255,255,255,0.78);">${escapeHtml(formatMoney(p.price))}</p>
+          </div>
+        </button>
+      `;
+    }).join('');
+  } else {
+    mobileStrip.querySelectorAll('.mobile-niche-card').forEach(btn => {
+      const idx = Number(btn.getAttribute('data-pidx'));
+      const isAct = idx === activeIndex;
+      btn.classList.toggle('is-active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
+  }
 }
 
 function renderGalleryPills() {
@@ -514,7 +540,13 @@ function updateSpecAndStage() {
 
   document.getElementById('stage-badge').textContent = `${String(activeIndex + 1).padStart(2, '0')} • ${p.brand.toUpperCase()} — 3D STUDIO`;
   const stageImg = document.getElementById('stage-bottle-img');
-  stageImg.src = getBottleSrc(p, true);
+  const nextSrc = getBottleSrc(p, true);
+  if (stageImg.getAttribute('src') !== nextSrc) {
+    stageImg.classList.remove('swap-anim');
+    void stageImg.offsetWidth; // trigger reflow for smooth swap animation
+    stageImg.src = nextSrc;
+    stageImg.classList.add('swap-anim');
+  }
   stageImg.alt = `${p.brand} ${p.name}`;
   document.getElementById('stage-photo-status').textContent = t('verifiedPhoto');
 
