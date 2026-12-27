@@ -1,75 +1,93 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" dir="ltr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOIR &amp; ESSENCE | The Fragrance Gallery</title>
-  <meta name="description" content="Explore 13 iconic luxury fragrances displayed inside an architectural 5-arch marble gallery with real studio photography, interactive 3D inspection, and direct WhatsApp ordering in Morocco." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.cloudinary.com;" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-  <!-- Google Fonts -->
+  <title>OLD FRAGRANCES | Royal Fragrance Gallery</title>
+  <meta name="description" content="Explore 13 iconic authentic fragrances in full bottles and luxury glass decants (5ml, 10ml, 20ml) inside our royal purple 5-arch gallery with direct WhatsApp ordering and delivery across Morocco." />
+
+  <!-- Google Fonts (Latin Serif/Sans + Arabic Cairo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <meta name="theme-color" content="#09080c" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309080c'/%3E%3Cpath d='M18 48V30a14 14 0 0 1 28 0v18' fill='none' stroke='%23f2b9c9' stroke-width='3'/%3E%3Ccircle cx='32' cy='21' r='2.5' fill='%23ffd98a'/%3E%3C/svg%3E" />
-  <meta property="og:title" content="NOIR &amp; ESSENCE | The Fragrance Gallery" />
-  <meta property="og:description" content="Explore 13 iconic luxury fragrances inside an architectural 5-arch marble gallery with real studio photography and WhatsApp ordering in Morocco." />
+  <meta name="theme-color" content="#35225f" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <meta property="og:title" content="OLD FRAGRANCES | Royal Fragrance Gallery" />
+  <meta property="og:description" content="13 authentic luxury fragrances available as full bottles &amp; decants with fast Cash On Delivery across Morocco." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="./assets/gallery_backdrop.webp" />
+  <meta property="og:image" content="./assets/logo-banner.webp" />
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
 
   <div id="gallery-atmosphere"></div>
-  <canvas id="dust-canvas"></canvas>
+  <canvas id="dust-canvas" aria-hidden="true"></canvas>
 
   <!-- ==================== HEADER ==================== -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <button class="brand-btn" onclick="switchView('gallery')">
-        <span class="brand-mark"><i class="fa-solid fa-landmark"></i></span>
+      <button class="brand-btn" type="button" onclick="switchView('gallery'); toggleMobile(false);">
+        <span class="brand-mark">
+          <img src="./assets/logo-seal.webp" alt="OLD FRAGRANCES wax seal logo" />
+        </span>
         <span>
-          <span class="brand-name">NOIR &amp; ESSENCE</span>
-          <span class="brand-sub">The Fragrance Gallery</span>
+          <span class="brand-name">OLD FRAGRANCES</span>
+          <span class="brand-sub" data-i18n="brandSub">Royal Fragrance Gallery</span>
         </span>
       </button>
 
-      <nav class="desktop-nav">
-        <button data-tab="gallery" onclick="switchView('gallery')" class="nav-tab active">Gallery</button>
-        <button data-tab="collection" onclick="switchView('collection')" class="nav-tab">Collection</button>
-        <button data-tab="notes" onclick="switchView('notes')" class="nav-tab">Notes &amp; Craft</button>
-        <button data-tab="about" onclick="switchView('about')" class="nav-tab">About</button>
-        <button data-tab="contact" onclick="switchView('contact')" class="nav-tab">Contact</button>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button type="button" data-tab="gallery" onclick="switchView('gallery')" class="nav-tab active" data-i18n="navGallery">Gallery</button>
+        <button type="button" data-tab="collection" onclick="switchView('collection')" class="nav-tab" data-i18n="navCollection">Collection</button>
+        <button type="button" data-tab="notes" onclick="switchView('notes')" class="nav-tab" data-i18n="navNotes">Notes &amp; Craft</button>
+        <button type="button" data-tab="about" onclick="switchView('about')" class="nav-tab" data-i18n="navAbout">About</button>
+        <button type="button" data-tab="contact" onclick="switchView('contact')" class="nav-tab" data-i18n="navContact">Contact</button>
       </nav>
 
       <div class="header-actions">
-        <button class="icon-pill search-desktop-btn" onclick="switchView('collection')">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+        </div>
+
+        <button type="button" class="icon-pill search-desktop-btn" onclick="switchView('collection')">
           <i class="fa-solid fa-magnifying-glass"></i>
-          <span>Search</span>
+          <span data-i18n="searchBtn">Search</span>
         </button>
 
-        <button id="open-bag-btn" class="icon-pill">
+        <button type="button" id="open-bag-btn" class="icon-pill" aria-label="Open shopping bag">
           <i class="fa-solid fa-bag-shopping accent-fg"></i>
-          <span>Bag</span>
+          <span class="bag-btn-label" data-i18n="bagBtn">Bag</span>
           <span id="bag-badge">0</span>
         </button>
 
-        <button id="mobile-toggle" aria-label="Menu">
+        <button type="button" id="mobile-toggle" aria-label="Menu" aria-expanded="false">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
     </div>
 
     <div id="mobile-drawer">
-      <button onclick="switchView('gallery'); toggleMobile(false)">Gallery</button>
-      <button onclick="switchView('collection'); toggleMobile(false)">Collection (13)</button>
-      <button onclick="switchView('notes'); toggleMobile(false)">Notes &amp; Craft</button>
-      <button onclick="switchView('about'); toggleMobile(false)">About</button>
-      <button onclick="switchView('contact'); toggleMobile(false)">Contact</button>
+      <button type="button" data-tab="gallery" onclick="switchView('gallery'); toggleMobile(false)" class="mobile-nav-btn active" data-i18n="navGallery">Gallery</button>
+      <button type="button" data-tab="collection" onclick="switchView('collection'); toggleMobile(false)" class="mobile-nav-btn" data-i18n="navCollection">Collection</button>
+      <button type="button" data-tab="notes" onclick="switchView('notes'); toggleMobile(false)" class="mobile-nav-btn" data-i18n="navNotes">Notes &amp; Craft</button>
+      <button type="button" data-tab="about" onclick="switchView('about'); toggleMobile(false)" class="mobile-nav-btn" data-i18n="navAbout">About</button>
+      <button type="button" data-tab="contact" onclick="switchView('contact'); toggleMobile(false)" class="mobile-nav-btn" data-i18n="navContact">Contact</button>
+      <div class="mobile-lang-row">
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+      </div>
     </div>
   </header>
 
@@ -78,12 +96,12 @@
     <!-- ==================== VIEW 1: ARCHITECTURAL GALLERY ==================== -->
     <section id="view-gallery" class="view-panel">
 
-      <!-- Full-bleed 5-Arch Architectural Hero matching reference photo -->
+      <!-- Full-bleed 5-Arch Architectural Hero (kept dir="ltr" so pixel-calibrated arches never shift in Arabic) -->
       <div class="hero-gallery-wrap">
-        <div class="arch-stage" id="arch-stage">
+        <div class="arch-stage" id="arch-stage" dir="ltr">
           <div class="hero-floating-title">
-            <p class="hero-eyebrow">The Fragrance Gallery</p>
-            <h1 class="hero-main-heading">Which One Are You Picking?</h1>
+            <p class="hero-eyebrow" data-i18n="heroEyebrow">Old Fragrances • The Royal Vault</p>
+            <h1 class="hero-main-heading" data-i18n="heroTitle">Which One Are You Picking?</h1>
           </div>
 
           <!-- 5 pixel-calibrated real perfume bottle slots rendered by JS -->
@@ -91,12 +109,12 @@
 
           <!-- Minimal window selector bar -->
           <div class="hero-controls-bar">
-            <button id="niche-prev" class="win-btn" aria-label="Previous gallery window">
+            <button type="button" id="niche-prev" class="win-btn" aria-label="Previous gallery window">
               <i class="fa-solid fa-chevron-left"></i>
             </button>
             <span class="win-label" id="gallery-window-label">Window 1 / 3</span>
             <div class="win-dots" id="win-dots"></div>
-            <button id="niche-next" class="win-btn" aria-label="Next gallery window">
+            <button type="button" id="niche-next" class="win-btn" aria-label="Next gallery window">
               <i class="fa-solid fa-chevron-right"></i>
             </button>
           </div>
@@ -113,68 +131,104 @@
           <!-- Left: 3D Tilt/Float Real Bottle Presentation Stage -->
           <div class="stage-box glass">
             <div class="stage-top-row">
-              <span class="stage-badge" id="stage-badge">01 • 3D Studio Inspection</span>
-              <button class="btn-ghost" style="padding:7px 14px; border-radius:999px;" onclick="openPhotoManager(currentPerfume().id)">
-                <i class="fa-solid fa-camera" style="margin-right:6px;"></i>Custom Photo / Upload
-              </button>
+              <span class="stage-badge" id="stage-badge">01 • 3D STUDIO</span>
+              <span class="stage-auth-pill">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span data-i18n="authenticBadge">ORIGINAL</span>
+              </span>
             </div>
 
-            <div id="stage-perspective">
+            <div id="stage-perspective" dir="ltr">
               <div id="stage-card-3d" class="float-gentle">
                 <img id="stage-bottle-img" class="stage-bottle-img" src="" alt="" />
               </div>
             </div>
 
             <div class="stage-footer-row">
-              <span><i class="fa-solid fa-hand-pointer accent-fg" style="margin-right:6px;"></i>Drag or swipe to tilt in 3D</span>
-              <span id="stage-photo-status" style="color:rgba(255,255,255,0.85);">Verified Studio Photo</span>
+              <span>
+                <i class="fa-solid fa-hand-pointer accent-fg" style="margin-inline-end:6px;"></i>
+                <span data-i18n="dragHint">Drag or swipe to tilt in 3D • Double-click to reset</span>
+              </span>
+              <span id="stage-photo-status" style="color:rgba(255,255,255,0.85);" data-i18n="verifiedPhoto">Authentic Studio Photo</span>
             </div>
           </div>
 
-          <!-- Right: Perfume Specification Card -->
+          <!-- Right: Perfume Specification Card with Bottle Details & Decant Selector -->
           <div class="spec-card glass" id="spec-card">
             <div>
               <div class="spec-meta">
                 <span id="spec-brand" class="accent-fg" style="font-weight:700;">Dior</span>
-                <span id="spec-size" style="color:rgba(255,255,255,0.5);">60 ML • ORIGINAL</span>
+                <span id="spec-size" style="color:rgba(255,255,255,0.62);">60 ML • ORIGINAL</span>
               </div>
               <h2 id="spec-name" class="spec-name">Sauvage Elixir</h2>
-              <p id="spec-price" class="spec-price">1,650 DH</p>
+              <div class="spec-price-row">
+                <p id="spec-price" class="spec-price">1,650 DH</p>
+                <span id="spec-format-chip" class="format-chip">Full Bottle • 60 ML</span>
+              </div>
             </div>
 
             <p id="spec-desc" class="spec-desc"></p>
 
+            <!-- Bottle Quick Specs Grid -->
+            <div class="bottle-specs-grid">
+              <div class="bspec-item">
+                <span class="bspec-label" data-i18n="metaConcentration">Concentration</span>
+                <span class="bspec-val" id="spec-concentration">Extrait</span>
+              </div>
+              <div class="bspec-item">
+                <span class="bspec-label" data-i18n="metaFamily">Profile</span>
+                <span class="bspec-val" id="spec-family">Spicy Woody</span>
+              </div>
+              <div class="bspec-item">
+                <span class="bspec-label" data-i18n="metaSeason">Season</span>
+                <span class="bspec-val" id="spec-season">Fall / Winter</span>
+              </div>
+              <div class="bspec-item">
+                <span class="bspec-label" data-i18n="metaStock">Availability</span>
+                <span class="bspec-val stock-ok" id="spec-stock"><i class="fa-solid fa-circle-check"></i> <span data-i18n="inStock">In Stock</span></span>
+              </div>
+            </div>
+
+            <!-- Format Selector: Full Bottle + Decant Options -->
+            <div class="format-selector-block">
+              <div class="format-header">
+                <span class="format-title" data-i18n="formatLabel">Choose Format</span>
+                <span class="format-sub" id="decant-hint" data-i18n="decantSub">Glass atomizer • Authentic juice</span>
+              </div>
+              <div class="format-pills" id="spec-format-pills"></div>
+            </div>
+
             <div class="notes-trio">
               <div class="note-box">
-                <p class="note-box-label">Top</p>
+                <p class="note-box-label" data-i18n="topNote">Top</p>
                 <p id="spec-top" class="note-box-val"></p>
               </div>
               <div class="note-box">
-                <p class="note-box-label">Heart</p>
+                <p class="note-box-label" data-i18n="heartNote">Heart</p>
                 <p id="spec-heart" class="note-box-val"></p>
               </div>
               <div class="note-box">
-                <p class="note-box-label">Base</p>
+                <p class="note-box-label" data-i18n="baseNote">Base</p>
                 <p id="spec-base" class="note-box-val"></p>
               </div>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; flex-direction:column; gap:10px;">
               <div>
-                <div class="meter-label"><span>Longevity</span><span id="spec-longevity-val">96%</span></div>
+                <div class="meter-label"><span data-i18n="longevity">Longevity</span><span id="spec-longevity-val">96%</span></div>
                 <div class="meter-track"><div id="spec-longevity-bar" class="meter-fill" style="width:96%"></div></div>
               </div>
               <div>
-                <div class="meter-label"><span>Sillage</span><span id="spec-sillage-val">95%</span></div>
+                <div class="meter-label"><span data-i18n="sillage">Sillage</span><span id="spec-sillage-val">95%</span></div>
                 <div class="meter-track"><div id="spec-sillage-bar" class="meter-fill" style="width:95%"></div></div>
               </div>
             </div>
 
-            <div style="display:flex; gap:10px; padding-top:6px;">
-              <button id="stage-add-btn" class="btn-accent" style="flex:1; padding:14px 18px; border-radius:16px;">
-                <i class="fa-solid fa-bag-shopping" style="margin-right:8px;"></i>Add to Bag
+            <div style="display:flex; gap:10px; padding-top:4px;">
+              <button type="button" id="stage-add-btn" class="btn-accent" style="flex:1; padding:14px 18px; border-radius:16px;">
+                <i class="fa-solid fa-bag-shopping" style="margin-inline-end:8px;"></i><span data-i18n="addToBag">Add to Bag</span>
               </button>
-              <button class="btn-ghost" style="padding:14px 18px; border-radius:16px;" onclick="switchView('collection')">
+              <button type="button" class="btn-ghost" style="padding:14px 18px; border-radius:16px;" onclick="switchView('collection')" data-i18n="allCountBtn">
                 All 13
               </button>
             </div>
@@ -183,32 +237,32 @@
 
         <!-- Quick Selector Strip for all 13 -->
         <div class="quick-strip-wrap">
-          <p class="quick-strip-label">All 13 Curated Fragrances</p>
+          <p class="quick-strip-label" data-i18n="allFragrancesStrip">All 13 Curated Fragrances</p>
           <div class="quick-pills" id="gallery-pills"></div>
         </div>
       </div>
     </section>
 
     <!-- ==================== VIEW 2: COLLECTION ==================== -->
-    <section id="view-collection" class="view-panel hidden" style="padding-top:88px;">
+    <section id="view-collection" class="view-panel hidden" style="padding-top:92px;">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-eyebrow">Complete Vault</p>
-            <h2 class="section-title">All 13 Fragrances</h2>
+            <p class="section-eyebrow" data-i18n="collectionEyebrow">Complete Vault</p>
+            <h2 class="section-title" data-i18n="collectionTitle">All 13 Fragrances</h2>
           </div>
           <div class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input id="collection-search" type="text" placeholder="Search name, brand, or note..." class="search-input" />
+            <input id="collection-search" type="search" placeholder="Search name, brand, or note..." class="search-input" data-i18n-placeholder="searchPlaceholder" />
           </div>
         </div>
 
         <div class="filter-row">
-          <button data-filter="all" class="filter-btn active">All (13)</button>
-          <button data-filter="designer" class="filter-btn">Designer</button>
-          <button data-filter="afnan" class="filter-btn">Afnan 9PM</button>
-          <button data-filter="sweet" class="filter-btn">Sweet &amp; Amber</button>
-          <button data-filter="fresh" class="filter-btn">Fresh &amp; Woody</button>
+          <button type="button" data-filter="all" class="filter-btn active" data-i18n="filterAll">All (13)</button>
+          <button type="button" data-filter="designer" class="filter-btn" data-i18n="filterDesigner">Designer</button>
+          <button type="button" data-filter="afnan" class="filter-btn" data-i18n="filterAfnan">Afnan 9PM</button>
+          <button type="button" data-filter="sweet" class="filter-btn" data-i18n="filterSweet">Sweet &amp; Amber</button>
+          <button type="button" data-filter="fresh" class="filter-btn" data-i18n="filterFresh">Fresh &amp; Woody</button>
         </div>
 
         <div id="collection-grid" class="cards-grid"></div>
@@ -216,37 +270,44 @@
     </section>
 
     <!-- ==================== VIEW 3: NOTES & CRAFT ==================== -->
-    <section id="view-notes" class="view-panel hidden" style="padding-top:88px;">
+    <section id="view-notes" class="view-panel hidden" style="padding-top:92px;">
       <div class="container">
         <div style="margin-bottom:28px;">
-          <p class="section-eyebrow">Olfactory Architecture</p>
-          <h2 class="section-title">Notes &amp; Craft</h2>
+          <p class="section-eyebrow" data-i18n="notesEyebrow">Olfactory Architecture</p>
+          <h2 class="section-title" data-i18n="notesTitle">Notes &amp; Craft</h2>
         </div>
         <div id="notes-grid" class="notes-grid"></div>
       </div>
     </section>
 
     <!-- ==================== VIEW 4: ABOUT ==================== -->
-    <section id="view-about" class="view-panel hidden" style="padding-top:96px;">
+    <section id="view-about" class="view-panel hidden" style="padding-top:98px;">
       <div class="container">
         <div class="about-card glass">
-          <p class="section-eyebrow">Our House</p>
-          <h2 class="section-title">Architectural Perfumery</h2>
-          <p style="color:rgba(246,244,239,0.78); font-size:15.5px; line-height:1.7; margin-top:16px;">
-            NOIR &amp; ESSENCE presents a curated vault of 13 iconic fragrances inside an atmospheric five-arch gallery inspired by warm spotlight niches, cherry blossom framing, silk drapery, and dark reflective marble. Every bottle features authentic studio photography and transforms the room's lighting as you explore.
+          <div class="about-logo-banner">
+            <img src="./assets/logo-banner.webp" alt="OLD FRAGRANCES Official Logo" />
+          </div>
+          <p class="section-eyebrow" data-i18n="aboutEyebrow">Our House</p>
+          <h2 class="section-title" data-i18n="aboutTitle">OLD FRAGRANCES</h2>
+          <p class="about-desc" data-i18n="aboutDesc">
+            OLD FRAGRANCES brings you a curated vault of 13 iconic authentic perfumes — available both as sealed full bottles and hand-filled luxury glass decants (5 ML, 10 ML, 20 ML). Presented inside our signature royal purple five-arch gallery with real studio photography and fast cash-on-delivery across Morocco.
           </p>
           <div class="stats-row">
             <div>
-              <p class="font-serif" style="font-size:38px; color:#fff; font-weight:600;">13</p>
-              <p style="font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.5);">Authentic Editions</p>
+              <p class="font-serif stat-num">13</p>
+              <p class="stat-label" data-i18n="statEditions">Authentic Editions</p>
             </div>
             <div>
-              <p class="font-serif" style="font-size:38px; color:#fff; font-weight:600;">24–48h</p>
-              <p style="font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.5);">Morocco Delivery</p>
+              <p class="font-serif stat-num">5/10/20ml</p>
+              <p class="stat-label" data-i18n="statDecants">Decants &amp; Bottles</p>
             </div>
             <div>
-              <p class="font-serif" style="font-size:38px; color:#fff; font-weight:600;">COD</p>
-              <p style="font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.5);">Cash On Delivery</p>
+              <p class="font-serif stat-num">24–48h</p>
+              <p class="stat-label" data-i18n="statDelivery">Morocco Delivery</p>
+            </div>
+            <div>
+              <p class="font-serif stat-num">COD</p>
+              <p class="stat-label" data-i18n="statPayment">Cash On Delivery</p>
             </div>
           </div>
         </div>
@@ -254,28 +315,38 @@
     </section>
 
     <!-- ==================== VIEW 5: CONTACT ==================== -->
-    <section id="view-contact" class="view-panel hidden" style="padding-top:96px;">
+    <section id="view-contact" class="view-panel hidden" style="padding-top:98px;">
       <div class="container">
         <div class="contact-grid">
           <div class="glass" style="border-radius:26px; padding:30px; display:flex; flex-direction:column; gap:14px;">
-            <p class="section-eyebrow">Concierge</p>
-            <h2 class="font-serif" style="font-size:40px; color:#fff; font-weight:600; line-height:1.05;">Contact Us</h2>
-            <p style="font-size:13.5px; color:rgba(255,255,255,0.62);">Questions about authenticity, availability, or personal recommendations across Morocco?</p>
-            <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px; color:rgba(255,255,255,0.9); margin-top:8px;">
-              <p><i class="fa-brands fa-whatsapp accent-fg" style="width:20px;"></i> +212 6 00 00 00 00</p>
-              <p><i class="fa-brands fa-instagram accent-fg" style="width:20px;"></i> @noirandessence.ma</p>
-              <p><i class="fa-solid fa-location-dot accent-fg" style="width:20px;"></i> Nationwide Morocco</p>
+            <p class="section-eyebrow" data-i18n="contactEyebrow">Concierge</p>
+            <h2 class="font-serif" style="font-size:40px; color:#fff; font-weight:600; line-height:1.05;" data-i18n="contactTitle">Contact Us</h2>
+            <p style="font-size:13.5px; color:rgba(255,255,255,0.68);" data-i18n="contactDesc">Questions about authenticity, decants, full bottles, or delivery across Morocco? Reach us directly on WhatsApp or Instagram.</p>
+            <div class="contact-links">
+              <a class="contact-link-row" id="contact-wa-link" href="https://wa.me/212771772981" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span dir="ltr">+212 771-772981</span>
+              </a>
+              <a class="contact-link-row" id="contact-ig-link" href="https://www.instagram.com/old_fragrances?avpt=OGs3ZnZreHgyYnBk" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-instagram"></i>
+                <span dir="ltr">@old_fragrances</span>
+              </a>
+              <div class="contact-link-row static-row">
+                <i class="fa-solid fa-truck-fast"></i>
+                <span data-i18n="locationLabel">Nationwide Morocco Delivery (24–48h)</span>
+              </div>
             </div>
           </div>
+
           <form id="contact-form" class="glass" style="border-radius:26px; padding:30px; display:flex; flex-direction:column; gap:14px;">
-            <h3 class="font-serif" style="font-size:26px; color:#fff;">Direct WhatsApp Inquiry</h3>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-              <input type="text" required placeholder="Your Name" class="field-input" />
-              <input type="text" required placeholder="City / Phone" class="field-input" />
+            <h3 class="font-serif" style="font-size:26px; color:#fff;" data-i18n="formTitle">Direct WhatsApp Inquiry</h3>
+            <div class="contact-form-row">
+              <input id="contact-name" type="text" required maxlength="80" placeholder="Your Name" data-i18n-placeholder="formNamePlaceholder" class="field-input" />
+              <input id="contact-city" type="text" required maxlength="80" placeholder="City / Phone Number" data-i18n-placeholder="formCityPlaceholder" class="field-input" />
             </div>
-            <textarea rows="4" required placeholder="Which fragrance are you looking for?" class="field-input" style="resize:vertical;"></textarea>
+            <textarea id="contact-message" rows="4" required maxlength="600" placeholder="Which fragrance or decant size are you looking for?" data-i18n-placeholder="formMsgPlaceholder" class="field-input" style="resize:vertical;"></textarea>
             <button type="submit" class="btn-accent" style="padding:13px 22px; border-radius:14px; align-self:flex-start;">
-              <i class="fa-brands fa-whatsapp" style="margin-right:8px;"></i>Send on WhatsApp
+              <i class="fa-brands fa-whatsapp" style="margin-inline-end:8px;"></i><span data-i18n="formSubmit">Send on WhatsApp</span>
             </button>
           </form>
         </div>
@@ -284,31 +355,42 @@
   </main>
 
   <footer class="site-footer">
-    NOIR &amp; ESSENCE — Architectural Fragrance Gallery • Morocco
+    <div class="footer-inner">
+      <div class="footer-socials">
+        <a href="https://wa.me/212771772981" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="https://www.instagram.com/old_fragrances?avpt=OGs3ZnZreHgyYnBk" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+      <p data-i18n="footerText">OLD FRAGRANCES — Royal Fragrance Gallery • Morocco</p>
+      <p class="footer-copy">© <span id="footer-year">2026</span> OLD FRAGRANCES</p>
+    </div>
   </footer>
 
-  <!-- ==================== CUSTOM PHOTO MODAL ==================== -->
-  <div id="photo-modal">
+  <!-- ==================== OWNER-ONLY PHOTO MODAL (hidden unless adminPinHash is configured & unlocked) ==================== -->
+  <div id="photo-modal" class="hidden" aria-hidden="true">
     <div class="modal-card glass">
-      <button id="close-photo-modal" class="close-round" style="position:absolute; top:16px; right:16px;">
+      <button type="button" id="close-photo-modal" class="close-round modal-close-pos" aria-label="Close">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <p class="section-eyebrow" style="font-size:9.5px;">Photo Override</p>
-      <h3 id="photo-modal-title" class="font-serif" style="font-size:28px; color:#fff; margin-top:4px;">Customize Photo</h3>
-      <p style="font-size:12px; color:rgba(255,255,255,0.6); margin:6px 0 18px;">Upload a local image file or paste a direct URL to replace the gallery bottle photo in your browser.</p>
+      <p class="section-eyebrow" style="font-size:9.5px;">Owner Tool</p>
+      <h3 id="photo-modal-title" class="font-serif" style="font-size:26px; color:#fff; margin-top:4px;" data-i18n="adminTitle">Owner Photo Preview</h3>
+      <p style="font-size:12px; color:rgba(255,255,255,0.62); margin:6px 0 18px;" data-i18n="adminSubtitle">Private locked mode. For photos visible to ALL customers, commit images into assets/perfumes/ on GitHub or configure Cloudinary in js/config.js.</p>
 
       <div style="display:flex; flex-direction:column; gap:14px;">
         <div>
-          <label style="display:block; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:6px;">Upload Image File</label>
-          <input id="photo-file-input" type="file" accept="image/*" style="width:100%; font-size:12px; color:#ddd;" />
+          <label for="photo-file-input" style="display:block; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:6px;">Upload Image File</label>
+          <input id="photo-file-input" type="file" accept="image/png,image/jpeg,image/webp" style="width:100%; font-size:12px; color:#ddd;" />
         </div>
         <div>
-          <label style="display:block; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:6px;">Or Direct Image URL</label>
-          <input id="photo-url-input" type="url" placeholder="https://example.com/perfume.png" class="field-input" />
+          <label for="photo-url-input" style="display:block; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:6px;">Or Direct HTTPS Image URL</label>
+          <input id="photo-url-input" type="url" placeholder="https://example.com/perfume.webp" class="field-input" />
         </div>
         <div style="display:flex; gap:10px; margin-top:6px;">
-          <button id="save-photo-btn" class="btn-accent" style="flex:1; padding:12px; border-radius:12px;">Save Photo</button>
-          <button id="reset-photo-btn" class="btn-ghost" style="padding:12px 16px; border-radius:12px;">Reset</button>
+          <button type="button" id="save-photo-btn" class="btn-accent" style="flex:1; padding:12px; border-radius:12px;">Save Photo</button>
+          <button type="button" id="reset-photo-btn" class="btn-ghost" style="padding:12px 16px; border-radius:12px;">Reset</button>
         </div>
       </div>
     </div>
@@ -316,38 +398,74 @@
 
   <!-- ==================== BAG DRAWER ==================== -->
   <div id="bag-backdrop" class="overlay-backdrop hidden"></div>
-  <aside id="bag-drawer">
-    <div style="padding:20px; border-bottom:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:space-between;">
+  <aside id="bag-drawer" aria-label="Shopping Bag">
+    <div class="bag-head">
       <div style="display:flex; align-items:center; gap:10px;">
         <i class="fa-solid fa-bag-shopping accent-fg"></i>
-        <h3 class="font-serif" style="font-size:24px; color:#fff;">Your Bag</h3>
+        <h3 class="font-serif" style="font-size:24px; color:#fff;" data-i18n="bagTitle">Your Bag</h3>
       </div>
-      <button id="close-bag-btn" class="close-round"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" id="close-bag-btn" class="close-round" aria-label="Close bag"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
-    <div id="bag-items" style="flex:1; overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:10px;"></div>
+    <div id="bag-items" class="bag-items-list"></div>
 
-    <div style="padding:20px; border-top:1px solid rgba(255,255,255,0.1); background:rgba(0,0,0,0.55); display:flex; flex-direction:column; gap:12px;">
-      <div style="display:flex; align-items:center; justify-content:space-between;">
-        <span style="font-size:10px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(255,255,255,0.55);">Subtotal</span>
-        <span id="bag-total" class="font-serif" style="font-size:26px; color:#fff; font-weight:600;">0 DH</span>
+    <div class="bag-footer">
+      <!-- Coupon Code -->
+      <div class="coupon-box">
+        <div class="coupon-row">
+          <input id="coupon-input" type="text" maxlength="24" placeholder="Coupon code (e.g. OLD10)" data-i18n-placeholder="couponPlaceholder" class="field-input coupon-field" />
+          <button type="button" id="apply-coupon-btn" class="btn-ghost coupon-btn" data-i18n="couponApply">Apply</button>
+        </div>
+        <div id="coupon-feedback" class="coupon-feedback hidden"></div>
       </div>
-      <input id="bag-name" type="text" placeholder="Full Name" class="field-input" />
-      <input id="bag-city" type="text" placeholder="City (Casablanca, Rabat, Marrakech, Safi...)" class="field-input" />
-      <button id="wa-order-btn" style="width:100%; padding:14px; border-radius:14px; border:none; background:#25D366; color:#05140b; font-weight:700; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+
+      <!-- Shipping / Livraison Zone -->
+      <div class="shipping-box">
+        <label for="shipping-select" class="shipping-label" data-i18n="shippingLabel">Delivery / Livraison</label>
+        <select id="shipping-select" class="field-input shipping-select"></select>
+        <p id="free-ship-note" class="free-ship-note"></p>
+      </div>
+
+      <!-- Totals Breakdown -->
+      <div class="totals-box">
+        <div class="total-line">
+          <span data-i18n="subtotalLabel">Subtotal</span>
+          <span id="bag-subtotal">0 DH</span>
+        </div>
+        <div class="total-line discount-line hidden" id="bag-discount-row">
+          <span><span data-i18n="discountLabel">Discount</span> <small id="bag-coupon-tag"></small></span>
+          <span id="bag-discount">-0 DH</span>
+        </div>
+        <div class="total-line">
+          <span data-i18n="shippingLabel">Livraison</span>
+          <span id="bag-shipping">0 DH</span>
+        </div>
+        <div class="total-line grand-total">
+          <span data-i18n="totalLabel">Total</span>
+          <span id="bag-total" class="font-serif">0 DH</span>
+        </div>
+      </div>
+
+      <!-- Customer Checkout Info -->
+      <input id="bag-name" type="text" maxlength="80" placeholder="Full Name *" data-i18n-placeholder="custNamePlaceholder" class="field-input" />
+      <input id="bag-phone" type="tel" maxlength="24" placeholder="Phone Number *" data-i18n-placeholder="custPhonePlaceholder" class="field-input" />
+      <input id="bag-city" type="text" maxlength="120" placeholder="City &amp; Neighborhood / Address" data-i18n-placeholder="custCityPlaceholder" class="field-input" />
+
+      <button type="button" id="wa-order-btn" class="wa-order-btn">
         <i class="fa-brands fa-whatsapp" style="font-size:17px;"></i>
-        <span>Order via WhatsApp</span>
+        <span data-i18n="orderWaBtn">Order via WhatsApp</span>
       </button>
     </div>
   </aside>
 
   <!-- Toast -->
-  <div id="toast" class="glass">
+  <div id="toast" class="glass" role="status" aria-live="polite">
     <i class="fa-solid fa-circle-check accent-fg"></i>
     <span id="toast-msg">Updated</span>
   </div>
 
   <script src="./js/config.js"></script>
+  <script src="./js/i18n.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>

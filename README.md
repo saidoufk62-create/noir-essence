@@ -1,39 +1,17 @@
-# NOIR & ESSENCE — Architectural Fragrance Gallery
+# OLD FRAGRANCES — Royal Fragrance Gallery
 
-Production static website featuring a photorealistic 5-arch gallery hero, transparent WebP photography for all 13 fragrances, an interactive 3D tilt stage, search/category filters, and direct WhatsApp ordering for Morocco.
+Luxury 5-arch perfume gallery website customized for **OLD FRAGRANCES** (Morocco).
 
-## Project Structure
+## Features
+- **Brand & Royal Purple Theme**: Official wax seal logo (`assets/logo-seal.webp`), banner logo (`assets/logo-banner.webp`), favicon, and royal-purple recolored 5-arch gallery backdrop (`assets/gallery_backdrop.webp`).
+- **Single-Arch Spotlight**: Clicking any of the 5 arches illuminates **only** the selected arch while dimming the other 4.
+- **Full Bottle Specs + Decant Options**: Every fragrance displays concentration, olfactory family, season, stock status, notes pyramid, longevity/sillage meters, and selectable formats: **Full Bottle**, **Decant 5 ML**, **Decant 10 ML**, and **Decant 20 ML**.
+- **Multi-Language (EN / FR / AR)**: Full English, French, and Arabic translations with automatic RTL support (keeping the 5-arch hero pixel-aligned in LTR).
+- **Coupon Codes & Livraison**: Configurable in `js/config.js` (`OLD10`, `FIRST50`, `FREESHIP`, `VIP15` + delivery zones & free-shipping thresholds).
+- **WhatsApp & Instagram Checkout**: Direct order checkout to `+212 771-772981` and official Instagram `@old_fragrances`.
+- **Locked & Hardened**: Public photo upload/edit buttons removed, CSP meta header added, XSS HTML escaping & URL validation implemented, authoritative catalog pricing (cannot be tampered via localStorage), persistent shopping bag.
 
-```
-noir-essence/
-├── index.html                    # Main website entry point
-├── css/
-│   └── styles.css                # Complete gallery styling & responsive rules
-├── js/
-│   ├── config.js                 # Easy store settings (WhatsApp, Instagram, currency)
-│   └── app.js                    # Interactive 5-arch gallery, 3D stage, bag & checkout
-├── assets/
-│   ├── gallery_backdrop.webp     # 16:9 5-arch marble & cherry-blossom gallery backdrop
-│   └── perfumes/*.webp           # 14 transparent studio WebP cutouts (all 13 scents + JPG set)
-└── .nojekyll                     # Ensures clean static hosting on GitHub Pages
-```
-
-## Customize Your Store Details
-
-Open `js/config.js` and replace the placeholder values:
-
-```js
-window.SITE_CONFIG = {
-  brandName: 'NOIR & ESSENCE',
-  whatsappNumber: '212600000000', // Digits only with country code
-  instagramHandle: '@noirandessence.ma',
-  currency: 'DH',
-  deliveryLabel: 'Nationwide Morocco'
-};
-```
-
-## Deploy Live (Free HTTPS URL)
-
-- **Option 1 — GitHub Pages:** Push this folder to a GitHub repo, open **Settings → Pages**, select the `main` branch (`/root`), and save.
-- **Option 2 — Netlify Drop:** Go to https://app.netlify.com/drop and drag the `noir-essence` folder (or unzip `noir-essence-website.zip` and drop the folder) for an instant public URL.
-- **Option 3 — Vercel / Cloudflare Pages:** Connect the GitHub repo or upload the folder directly (zero build command required).
+## Updating Photos for All Customers
+Static GitHub Pages sites cannot save local uploads globally for other visitors. To update a perfume photo so **everyone** sees it:
+1. Replace the matching `.webp` file inside `assets/perfumes/` and commit/push to GitHub.
+2. *(Optional)* Configure `cloudinary.cloudName` and `cloudinary.uploadPreset` + a SHA-256 `adminPinHash` in `js/config.js`.
